@@ -1,25 +1,20 @@
-# Raven Cole — site officiel
+# Raven Cole — installation V6
 
-## Publication gratuite
-1. Créer un dépôt GitHub public (par exemple raven-cole).
-2. Décompresser le ZIP et déposer son contenu à la racine du dépôt (index.html doit être à la racine).
-3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
-4. Ouvrir l'adresse affichée par GitHub Pages.
+## 1. Supabase
+1. Ouvrir le projet Supabase. Authentication > Users > Add user : créer le compte auteur, confirmer son adresse si nécessaire. Désactiver les inscriptions publiques dans les paramètres Auth.
+2. SQL Editor > New query : coller le contenu de `installation.sql`. Remplacer REMPlACER@EXEMPLE.COM (orthographe exacte dans le fichier : REMPLACER@EXEMPLE.COM) par l'adresse du compte auteur. Run. Vérifier que `raven_admins` contient bien l'identifiant du compte.
+3. Dans Connect ou Settings > API Keys, récupérer Project URL et la clé publishable (ou anon legacy). Modifier `config.js` : `window.RAVEN_CONFIG = { url: 'https://xxx.supabase.co', key: 'sb_publishable_xxx' };`. Ne jamais utiliser service_role ou une clé secret.
 
-## Modifier le contenu
-Dans GitHub, ouvrir un fichier JSON, cliquer sur le crayon, modifier le JSON puis Commit changes. Les couvertures et portraits vont à la racine ; indiquer leur chemin relatif dans les JSON. Les contenus initiaux sont des exemples à valider. Les ISBN, dates, achats et progressions inconnus restent vides. Ajouter un roman en dupliquant un objet de romans.json avec un id unique. Les actualités utilisent titre, date (AAAA-MM-JJ), texte. Les achats et réseaux utilisent nom, url. La progression est un nombre de 0 à 100 ou null.
+## 2. GitHub Pages
+Décompresser le ZIP et remplacer les fichiers à la racine du dépôt. Ne pas déposer `installation.sql`, `raven-upload.ts` ni ce guide si vous ne souhaitez pas les rendre publics. Tous les autres fichiers doivent rester à la racine. Pages : main / root. Attendre le déploiement et actualiser. Sans configuration Supabase, le site public utilise les JSON d'origine. Après configuration, il utilise exclusivement Supabase.
 
-## Contact
-Créer un formulaire Formspree et copier son URL https://formspree.io/f/... dans contact.json (champ formspree). Le bouton reste désactivé tant que ce champ est vide. Aucun secret dans le dépôt. Les modifications sont sécurisées par le compte GitHub ; pas d'administration publique séparée.
+## 3. Espace auteur
+Le lien Espace auteur est en bas du site. Connectez-vous avec le compte créé dans Supabase. Ajoutez, modifiez ou supprimez les romans, projets, actualités ; enregistrez le profil et les coordonnées. Chaque enregistrement est immédiatement public. Ne stockez aucune information privée dans ces formulaires. Les modifications du même onglet par plusieurs sessions peuvent s'écraser : utiliser une seule session d'édition à la fois. La médiathèque enregistre les liens publics, pas les fichiers eux-mêmes. Supprimer un lien ne supprime pas le fichier FiveManage.
 
-## Test local
-Depuis le dossier, exécuter python -m http.server 8000 puis ouvrir http://localhost:8000. Ne pas ouvrir directement les fichiers HTML (le chargement JSON peut être bloqué).
+## 4. Portrait et images FiveManage
+Méthode simple : envoyez vos images dans votre compte FiveManage, copiez leur URL HTTPS et collez-la dans le champ correspondant. Mon profil > URL du portrait > Enregistrer : le portrait apparaît aussi dans le cadre du bureau. Aucun changement du visage.
 
-## Notes
-Décor original généré pour le site. Couvertures provisoires textuelles, aucun portrait inventé. Polices Google facultatives (police locale de secours). Pas de son automatique ni de piste audio incluse. Les zones interactives suivent les proportions fixes de l'image, et le menu reste accessible sur mobile.
+Téléversement intégré facultatif : dans Supabase > Edge Functions, créer la fonction `raven-upload` et coller le contenu de `raven-upload.ts` dans index.ts. Dans les secrets Edge Functions ajouter FIVEMANAGE_API_KEY avec une clé permettant les envois de fichiers. Déployer. Si la vérification JWT de la passerelle est incompatible avec la signature du projet, la désactiver uniquement pour cette fonction : son code vérifie lui-même le jeton auprès d'Auth et la liste des administrateurs avant tout envoi. Ne jamais mettre la clé FiveManage dans GitHub. Images JPEG, PNG, WebP, 5 Mo maximum. Si l'API refuse ou renvoie un format inattendu, utiliser la méthode du lien manuel.
 
-## Version mobile
-Menu tactile, bureau interactif et raccourcis sur smartphone (jusqu’à 800 px). Les fichiers restent tous à la racine du dépôt.
-
-## Animations immersives
-Les liens du bureau déclenchent une transition animée. Le bouton Passer et les préférences de réduction des animations permettent de naviguer directement.
+## 5. Vérifications
+Tester en navigation privée que les romans sont visibles mais que l'administration demande une connexion. Ajouter un roman test, actualiser la bibliothèque, puis supprimer le test. Tester le portrait sur ordinateur et téléphone. Le formulaire de contact nécessite toujours une URL Formspree valide. Les animations sont des transitions CSS avec rapprochement photographique, pas un rendu 3D complet.

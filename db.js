@@ -1,0 +1,1 @@
+if(window.RAVEN_CONFIG?.url && window.RAVEN_CONFIG?.key && window.supabase){try{window.ravenDB=window.supabase.createClient(RAVEN_CONFIG.url,RAVEN_CONFIG.key)}catch(e){console.error('Configuration Supabase invalide',e)}}
