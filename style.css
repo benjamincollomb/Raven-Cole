@@ -48,3 +48,16 @@ img{max-width:100%}.page,.panel,.book{min-width:0;overflow-wrap:anywhere}.filter
 .scene.dark .brand{filter:none;}
 .reduce .lamp-off-layer{transition:none;}
 @media(prefers-reduced-motion:reduce){.lamp-off-layer{transition:none!important}}
+
+/* V17 — Actualités uniquement */
+body[data-page="actualites"] .actualite-card{max-width:900px;margin:0 auto 32px;padding:clamp(20px,4vw,44px);border-radius:6px;background:#211914;overflow-wrap:anywhere}
+body[data-page="actualites"] .actualite-heading{display:block;background:none;border:0;padding:0;margin:0 0 24px;text-align:left}
+body[data-page="actualites"] .actualite-date{display:block;color:#c5a059;font-size:.85rem;letter-spacing:.06em;margin:0 0 12px;font-weight:400}
+body[data-page="actualites"] .actualite-title{font-size:clamp(1.55rem,3vw,2.25rem);font-weight:700;line-height:1.25;margin:0;color:#f5ebd8;text-transform:none}
+body[data-page="actualites"] .actualite-image{display:block;width:auto;max-width:min(100%,360px);height:auto;max-height:520px;object-fit:contain;margin:0 auto 30px;border-radius:3px}
+body[data-page="actualites"] .actualite-text{font:clamp(1rem,1.6vw,1.15rem)/1.8 Georgia,serif;color:#f3e7d0;text-align:left;white-space:normal}
+body[data-page="actualites"] .actualite-text p{margin:0 0 1.15em;white-space:pre-wrap}
+body[data-page="actualites"] .actualite-text p:last-child{margin-bottom:0}
+body[data-page="actualites"] .actualite-text strong{font-weight:700;color:#fff2d8}
+body[data-page="actualites"] .actualite-text em{font-style:italic;color:inherit}
+@media(max-width:600px){body[data-page="actualites"] .page{padding:24px 14px 50px}body[data-page="actualites"] .actualite-image{max-width:min(100%,300px);max-height:440px}body[data-page="actualites"] .actualite-heading{margin-bottom:20px}}
