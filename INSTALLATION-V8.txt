@@ -1,0 +1,7 @@
+RAVEN COLE V8
+Décompresser et déposer les fichiers à la racine du dépôt GitHub.
+Ne pas supprimer config.js déjà présent dans GitHub. Aucun changement Supabase ou FiveManage nécessaire si V7 installée.
+Les sons sont synthétisés et activables depuis le bouton visible en haut de la page.
+La couverture enregistrée dans Supabase est utilisée si disponible; sinon une couverture de transition est affichée.
+Le portrait utilise une projection sur les quatre coins du cadre et un calque de premier plan.
+Le navigateur de test a bloqué les navigations; le rendu et l’audio sont à confirmer sur le site publié.
