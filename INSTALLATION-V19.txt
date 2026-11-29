@@ -1,0 +1,2 @@
+V19 — Wattpad (sur V18 installée)
+Remplacer les huit fichiers HTML/JS/CSS de cette archive à la racine GitHub. Ne pas modifier config.js ni Supabase. Dans Espace auteur > Romans > Modifier, renseigner le lien Wattpad et enregistrer. Le bouton apparaît sur la fiche, le catalogue et le livre animé. Les liens d’achat existants restent inchangés.
