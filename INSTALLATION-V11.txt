@@ -1,0 +1,1 @@
+Remplacer index.html, style.css et site.js à la racine GitHub. Ne pas modifier config.js, Supabase ou FiveManage. V11 : catalogue interactif romans et projets, tonnerre dès autorisation audio. Les projets ouvrent la rubrique projets (pas de fiche individuelle dans la version actuelle).
