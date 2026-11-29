@@ -69,3 +69,21 @@ body[data-page="actualites"] .actualite-text em{font-style:italic;color:inherit}
 
 /* V19 — lecture Wattpad */
 .wattpad-link{margin:6px 0 0;color:#e8d2a9; border-color:#b38b50}.v10-catalogue .wattpad-link{margin:0;flex-shrink:0}.v10-catalogue .v8-right:has(.wattpad-link) .catalogue-description{flex:0 1 auto;min-height:0;max-height:24%;overflow:auto}.v10-catalogue .v8-right:has(.wattpad-link) .page-num{bottom:2%}.book .wattpad-link{display:inline-block;margin-left:6px}@media(max-width:600px){.v10-catalogue .v8-right:has(.wattpad-link) .catalogue-description{max-height:18%}.v10-catalogue .wattpad-link{font-size:10px;padding:4px}}
+
+
+/* V20 — fumée animée au-dessus de la tasse */
+.tea-steam{position:absolute;left:84.7%;top:57.4%;width:7.8%;height:19%;pointer-events:none;z-index:4;overflow:visible;filter:blur(.35px)}
+.tea-steam .steam{position:absolute;left:50%;bottom:10%;width:22%;height:26%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(246,238,226,.22) 0%,rgba(236,228,216,.14) 38%,rgba(220,214,206,.06) 62%,rgba(220,214,206,0) 100%);box-shadow:0 0 18px rgba(245,239,232,.08);opacity:0;transform-origin:50% 100%;animation:tea-steam-rise 6.8s ease-in infinite}
+.tea-steam .steam::before,.tea-steam .steam::after{content:'';position:absolute;inset:auto;display:block;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,248,240,.18) 0%,rgba(240,235,228,.08) 58%,rgba(240,235,228,0) 100%)}
+.tea-steam .steam::before{width:90%;height:70%;left:-18%;top:20%}
+.tea-steam .steam::after{width:85%;height:65%;right:-16%;top:38%}
+.tea-steam .s1{margin-left:-16%;animation-delay:0s;animation-duration:6.2s}
+.tea-steam .s2{margin-left:1%;animation-delay:1.05s;animation-duration:7s}
+.tea-steam .s3{margin-left:-5%;animation-delay:2.2s;animation-duration:6.7s}
+.tea-steam .s4{margin-left:14%;animation-delay:3.05s;animation-duration:7.4s}
+.tea-steam .s5{margin-left:-12%;animation-delay:4.15s;animation-duration:6.4s}
+.tea-steam .s6{margin-left:8%;animation-delay:5.1s;animation-duration:7.1s}
+@keyframes tea-steam-rise{0%{opacity:0;transform:translate(-50%,0) scale(.35) rotate(-8deg)}8%{opacity:.18}25%{opacity:.24}45%{opacity:.16}70%{opacity:.08}100%{opacity:0;transform:translate(calc(-50% + 14px),-168%) scale(1.72) rotate(11deg)}}
+body.reduce .tea-steam .steam{animation:none!important;opacity:.08;transform:translate(-50%,-65%) scale(.9)}
+@media(prefers-reduced-motion:reduce){.tea-steam .steam{animation:none!important;opacity:.08;transform:translate(-50%,-65%) scale(.9)}}
+@media(max-width:800px){.tea-steam{left:84.2%;top:57%;width:9.5%;height:20.5%}.tea-steam .steam{width:26%;height:30%}}
