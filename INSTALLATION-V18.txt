@@ -1,0 +1,5 @@
+RAVEN COLE V18 — Actualités et mentions J’aime
+1. Fermer l'espace auteur avant la migration. Dans Supabase > SQL Editor > New query, coller et exécuter migration-v18.sql. Vérifier le message Installation V18 réussie.
+2. Sur GitHub remplacer uniquement index.html, actualites.html, site.js, style.css, admin.html et admin.js. Ne pas téléverser le SQL ou ce guide. Ne pas remplacer config.js.
+3. Après le déploiement, Ctrl+F5, ouvrir l'accueil, consulter une actualité, puis revenir. Tester le coeur, actualiser la page, puis retirer le coeur. Le compteur apparaît aussi dans l'espace auteur.
+Les actualités existantes reçoivent un identifiant stable. Le premier passage après la mise à jour considère les articles non encore vus par ce navigateur comme nouveaux. Le signal reste jusqu'à consultation de chaque titre. Les réactions sont anonymes, limitées à une par article et identifiant local de navigateur, pas par personne physique. Effacer les données du navigateur ou utiliser un autre appareil permet de voter de nouveau. Aucun changement FiveManage, Formspree, config.js ou décor.
