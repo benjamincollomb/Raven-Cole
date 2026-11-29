@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), page=document.body.dataset.page, root=$('#content');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=v=>{try{const u=new URL(v,location.href);return ['https:','http:'].includes(u.protocol)?esc(v):''}catch{return ''}};
-const load=async k=>{const r=await fetch(`data/${k}.json`);if(!r.ok)throw Error('Chargement impossible');return r.json()};
+const load=async k=>{const r=await fetch(`${k}.json`);if(!r.ok)throw Error('Chargement impossible');return r.json()};
 const cover=(b,large=false)=>b.couverture?`<img class="cover ${large?'large':''}" src="${safe(b.couverture)}" alt="Couverture de ${esc(b.titre)}">`:`<div class="cover ${large?'large':''}"><div>RAVEN COLE<br><br>${esc(b.titre)}<br><small>Couverture à venir</small></div></div>`;
 const motion=$('#motion');try{if(localStorage.getItem('reduce')==='1')document.body.classList.add('reduce')}catch{};motion.onclick=()=>{const on=document.body.classList.toggle('reduce');motion.textContent=on?'Activer les animations':'Réduire les animations';try{localStorage.setItem('reduce',on?'1':'0')}catch{}};
 const lamp=$('.lamp');if(lamp)lamp.onclick=()=>{const on=$('.scene').classList.toggle('dark');lamp.setAttribute('aria-pressed',String(on));lamp.querySelector('span').textContent=on?'Allumer la lampe':'Éteindre la lampe'};
