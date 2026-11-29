@@ -1,0 +1,1 @@
+V10 — Déposer les six fichiers à la racine du dépôt GitHub. Ne pas modifier config.js, Supabase ou FiveManage. Actualiser avec Ctrl+F5. Les sons et la vidéo sont distants : leur lecture dépend du navigateur et du réseau. Le clap reste en CSS.
