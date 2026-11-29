@@ -17,3 +17,9 @@ Depuis le dossier, exécuter python -m http.server 8000 puis ouvrir http://local
 
 ## Notes
 Décor original généré pour le site. Couvertures provisoires textuelles, aucun portrait inventé. Polices Google facultatives (police locale de secours). Pas de son automatique ni de piste audio incluse. Les zones interactives suivent les proportions fixes de l'image, et le menu reste accessible sur mobile.
+
+## Version mobile
+Menu tactile, bureau interactif et raccourcis sur smartphone (jusqu’à 800 px). Les fichiers restent tous à la racine du dépôt.
+
+## Animations immersives
+Les liens du bureau déclenchent une transition animée. Le bouton Passer et les préférences de réduction des animations permettent de naviguer directement.

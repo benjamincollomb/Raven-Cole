@@ -12,3 +12,33 @@ else if(page==='projets'){const a=await load('projets');root.innerHTML='<div cla
 else if(page==='actualites'){const a=await load('actualites');root.innerHTML=a.sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(b=>`<article class="panel"><time>${esc(b.date)}</time><h2>${esc(b.titre)}</h2><p>${esc(b.texte)}</p></article>`).join('')||'<p>Les prochaines actualités seront publiées ici.</p>'}
 else if(page==='contact'){const c=await load('contact');const configured=/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(c.formspree);root.innerHTML=`<form method="POST" ${configured?`action="${esc(c.formspree)}"`:''}><label>Nom et prénom<input name="nom" required autocomplete="name"></label><label>Adresse e-mail<input name="email" type="email" required autocomplete="email"></label><label>Sujet<input name="sujet" required></label><label>Message<textarea name="message" required></textarea></label><button ${configured?'':'disabled'}>Envoyer mon message</button>${configured?'':'<p>Le formulaire sera disponible après configuration de l’adresse d’envoi.</p>'}</form>${c.email?`<p>${esc(c.email)}</p>`:''}${(c.reseaux||[]).filter(a=>safe(a.url)).map(a=>`<p><a href="${safe(a.url)}">${esc(a.nom)}</a></p>`).join('')}`;if(!configured)$('form').onsubmit=e=>e.preventDefault()}}
 init().catch(()=>{if(root)root.textContent='Impossible de charger le contenu. Veuillez réessayer.'});
+
+// Menu tactile accessible et commande de lampe synchronisée.
+const menuButton=$('.menu-toggle'), navigation=$('#navigation');
+if(menuButton&&navigation){menuButton.addEventListener('click',()=>{const open=navigation.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'× Fermer':'☰ Menu'});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation.classList.contains('open')){menuButton.click();menuButton.focus()}});for(const a of navigation.querySelectorAll('a')){if(a.getAttribute('href')===`${page}.html`||(page==='roman'&&a.getAttribute('href')==='livres.html'))a.setAttribute('aria-current','page')}}
+const mobileLamp=$('.mobile-lamp');if(lamp&&mobileLamp){const syncLamp=()=>{mobileLamp.textContent=lamp.querySelector('span').textContent;mobileLamp.setAttribute('aria-pressed',lamp.getAttribute('aria-pressed'))};lamp.addEventListener('click',syncLamp);mobileLamp.addEventListener('click',()=>lamp.click());syncLamp()}
+
+// Séquences cinématographiques avant la navigation, sans dépendance externe.
+if(page==='index'){
+ const sequences={
+ 'livres.html':{kind:'book',title:'Mes romans',line:'Chaque livre est une porte vers un autre monde.'},
+ 'contact.html':{kind:'type',title:'Contacter l’auteur',line:'Cher lecteur,\n\nUne histoire commence parfois par quelques mots.\nÉcrivez-moi…\n\nRaven Cole'},
+ 'projets.html':{kind:'journal',title:'Projets en cours',line:'Les histoires de demain prennent forme ici.'},
+ 'auteur.html':{kind:'frame',title:'Raven Cole',line:'Derrière les mots, un auteur.'},
+ 'actualites.html':{kind:'papers',title:'Actualités',line:'Les dernières nouvelles du bureau.'}
+ };
+ let active=false;
+ document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const href=a.getAttribute('href'),s=sequences[href];if(!s||document.body.classList.contains('reduce')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ e.preventDefault();if(active)return;active=true;
+ const dialog=document.createElement('dialog');dialog.className='cinema';dialog.setAttribute('aria-label',s.title);
+ dialog.innerHTML=`<div class="cinema-stage ${s.kind}"><div class="cinema-object"><div class="cinema-paper"><small>RAVEN COLE</small><h2>${esc(s.title)}</h2><p class="cinema-writing"></p></div><div class="cinema-cover"><span>RAVEN COLE</span><b>${esc(s.title)}</b><i>❦</i></div></div></div><a class="cinema-skip" href="${href}">Passer l’animation ›</a>`;
+ document.body.append(dialog);dialog.showModal();dialog.querySelector('.cinema-skip').focus();
+ const writing=dialog.querySelector('.cinema-writing');let typing;const go=()=>{clearInterval(typing);location.assign(href)};
+ dialog.addEventListener('cancel',e=>{e.preventDefault();go()});
+ if(s.kind==='type'){let n=0;typing=setInterval(()=>{writing.textContent=s.line.slice(0,++n);if(n>=s.line.length)clearInterval(typing)},32)}else writing.textContent=s.line;
+ setTimeout(go,s.kind==='type'?Math.max(3500,s.line.length*32+650):1900);
+ });
+ window.addEventListener('pageshow',e=>{if(e.persisted){document.querySelector('.cinema')?.remove();active=false}});
+}
