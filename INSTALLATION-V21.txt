@@ -1,0 +1,5 @@
+V21 — Boutiques et agenda
+1. Dans Supabase SQL Editor, nouvelle requête : coller migration-v21.sql et Run. Vérifier la ligne agenda.
+2. Déposer uniquement les fichiers HTML, JS, CSS et agenda.json de cette archive à la racine GitHub. Ne pas publier migration-v21.sql ni ce guide. Ne pas modifier config.js.
+3. Après déploiement Ctrl+F5. Espace auteur > Romans > Modifier > Ajouter un site > Valider le site > Enregistrer et publier. Agenda > Ajouter > Enregistrer et publier.
+Les anciens liens sont conservés, le prix est facultatif et affiché tel que saisi (pas de conversion automatique). Les données d’agenda sont publiques comme les autres rubriques.
