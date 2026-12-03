@@ -1,0 +1,1 @@
+(()=>{const c=document.querySelector('.desk-calendar');if(!c)return;const d=new Date();c.querySelector('.desk-calendar-month').textContent=new Intl.DateTimeFormat('fr-CH',{month:'short'}).format(d).toUpperCase();c.querySelector('.desk-calendar-day').textContent=String(d.getDate());})();
